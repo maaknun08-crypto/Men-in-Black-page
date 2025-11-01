@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIB Agent Profile — Classified</title>
+<style>
+  :root{
+    --bg:#070707;
+    --panel:#0f1720;
+    --accent:#00e6a8;
+    --muted:#9aa6b2;
+    --glass: rgba(255,255,255,0.03);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  body{background:linear-gradient(180deg,#020203 0%, #081018 60%); color:#e6eef2; margin:0; padding:36px; -webkit-font-smoothing:antialiased;}
+  .card{max-width:900px; margin:24px auto; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; padding:22px; box-shadow:0 6px 30px rgba(0,0,0,0.6); display:grid; grid-template-columns:220px 1fr; gap:18px; align-items:start;}
+  .logo{background:var(--panel); border-radius:8px; padding:16px; text-align:center; display:flex; flex-direction:column; gap:12px; align-items:center; justify-content:center;}
+  .logo svg{width:92px; height:92px; filter:drop-shadow(0 6px 12px rgba(0,0,0,0.6));}
+  h1{font-size:20px; margin:0; letter-spacing:1px;}
+  .meta{font-size:13px; color:var(--muted); margin-top:6px;}
+  .details{padding:8px 10px; border-radius:8px; background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);}
+  .row{display:flex; gap:10px; align-items:center; margin:8px 0;}
+  .label{width:110px; color:var(--muted); font-size:13px;}
+  .value{flex:1; font-weight:600;}
+  .badge{background:linear-gradient(90deg,#111 40%, rgba(255,255,255,0.02)); padding:10px 12px; border-radius:8px; display:inline-block;}
+  .actions{display:flex; gap:10px; margin-top:12px;}
+  button{background:var(--accent); border:0; padding:10px 14px; border-radius:8px; color:#04221b; font-weight:700; cursor:pointer;}
+  button.secondary{background:transparent; color:var(--muted); border:1px solid rgba(255,255,255,0.04);}
+  .bio{margin-top:12px; color:var(--muted); font-size:14px; line-height:1.4; background:var(--glass); padding:12px; border-radius:8px;}
+  .url-preview{margin-top:12px; font-family:monospace; background:#020814; padding:10px; border-radius:8px; color:#9fe0c8; font-size:13px; overflow:auto;}
+  input, select, textarea{width:100%; padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:inherit; outline:none;}
+  label{font-size:12px; color:var(--muted); display:block; margin-bottom:6px;}
+  .form{display:grid; gap:8px;}
+  footer{max-width:900px; margin:18px auto; color:var(--muted); font-size:13px; text-align:center;}
+  @media (max-width:720px){ .card{grid-template-columns:1fr;} .logo{flex-direction:row;} }
+  /* tiny neuralyzer flash */
+  .flash{position:fixed; inset:0; background:white; opacity:0; pointer-events:none; transition:opacity .1s ease-out;}
+  .flash.on{opacity:1; transition:opacity .25s ease-in;}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  
+<div class="logo" style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+  <h1 style="font-size:22px; margin:0;">Men In Black Identification Card</h1>
+  <div style="font-size:14px; color:#9aa6b2;">Intergalactic Security Bureau</div>
+  <div style="margin-top:12px; text-align:left; font-size:14px;">
+    <strong>Agent Name:</strong> Agent M<br>
+    <strong>Agent No.:</strong> Classified<br>
+    <strong>Division:</strong> Classified<br>
+    <strong>HQ:</strong> Linford Wood House, 6-12 Capital Drive, Milton Keynes, MK14 6XT<br>
+    <strong>Clearance Level:</strong> X
+  </div>
+</div>
+
+    </div>
+  </div>
+  <div class="details">
+    <div class="row"><div class="label">Clearance</div><div class="value badge" id="clearance">X</div></div>
+    <div class="row"><div class="label">Motto</div><div class="value" id="motto">Protecting the earth from the scum of the universe</div></div>
+    <div class="bio" id="bio"></div>
+
+    <div class="actions">
+      <button id="neuralyzerBtn">Activate Neuralyzer</button>
+      
+    <div class="row"><div class="label">Contact</div><div class="value">@Maaknun.08 (Instagram)</div></div>
+    <div class="url-preview" id="urlPreview">https://example.com/mib/agent/Agent M-Classified</div>
+  </div>
+</div>
+
+<!-- edit modal (simple) -->
+<div style="max-width:900px; margin:18px auto;">
+  
+</div>
+
+<div class="flash" id="flash"></div>
+
+
+
+<script>
+  function updatePreview(){
+    const codename = document.getElementById('f_codename').value.replace(/[^a-z0-9-_]/ig,'-').replace(/-+/g,'-');
+    const badge = document.getElementById('f_badge').value.replace(/[^0-9]/g,'');
+    const division = document.getElementById('f_division').value.replace(/\s+/g,'-').toLowerCase();
+    const url = `https://example.com/mib/${division}/${codename}-${badge || '00000'}`;
+    document.getElementById('urlPreview').textContent = url;
+  }
+  document.getElementById('editBtn').addEventListener('click', ()=>{
+    window.scrollTo({top:document.getElementById('editForm').offsetTop - 12, behavior:'smooth'});
+    document.getElementById('f_codename').focus();
+  });
+  document.querySelectorAll('#editForm input, #editForm textarea, #editForm select').forEach(el=> el.addEventListener('input', updatePreview));
+  document.getElementById('saveBtn').addEventListener('click', ()=>{
+    const codename = document.getElementById('f_codename').value || 'UNKNOWN';
+    const badge = document.getElementById('f_badge').value || '00000';
+    const division = document.getElementById('f_division').value || 'general';
+    const hq = document.getElementById('f_hq').value || 'HQ';
+    const clearance = document.getElementById('f_clearance').value;
+    const motto = document.getElementById('f_motto').value;
+    const bio = document.getElementById('f_bio').value;
+    document.getElementById('codename').textContent = 'AGENT: ' + codename.toUpperCase();
+    document.getElementById('meta').textContent = 'Badge #' + badge + ' · ' + division + ' · HQ: ' + hq;
+    document.getElementById('clearance').textContent = clearance;
+    document.getElementById('motto').textContent = motto;
+    document.getElementById('bio').textContent = bio;
+    updatePreview();
+    // small highlight
+    const card = document.getElementById('card');
+    card.animate([{transform:'scale(1)'},{transform:'scale(1.01)'},{transform:'scale(1)'}], {duration:340});
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', ()=>{
+    document.getElementById('f_codename').value = 'Agent M';
+    document.getElementById('f_badge').value = 'Classified';
+    document.getElementById('f_division').value = 'Classified';
+    document.getElementById('f_hq').value = 'Linford Wood House, 6-12 Capital Drive, Milton Keynes, MK14 6XT';
+    document.getElementById('f_clearance').value = 'X';
+    document.getElementById('f_motto').value = 'Protecting the earth from the scum of the universe';
+    document.getElementById('f_bio').value = 'Known to keep the universe in check and occasionally drop clues on Instagram @Maaknun.08. Still deciding if aliens should be allowed to like posts.</script>
+
+<div id="accessOverlay" style="position:fixed; top:0; left:0; width:100%; height:100%; 
+background:black; color:#00ff9c; display:flex; align-items:center; justify-content:center; 
+font-size:2rem; font-family:monospace; opacity:0; pointer-events:none; transition:opacity 0.6s;">
+ACCESS GRANTED
+</div>
+<script>
+  // Trigger animation on page load
+  window.addEventListener('load', () => {
+    const overlay = document.getElementById('accessOverlay');
+    overlay.style.opacity = '1';
+    setTimeout(() => { overlay.style.opacity = '0'; }, 2000);
+  });
+</script>
+
+</body>
+</html>
